@@ -1,0 +1,20 @@
+services:
+  chatbot-api:
+    build: ./apps/chatbot-api
+    env_file: ./apps/chatbot-api/.env
+    volumes:
+      - api-data:/app/data
+    environment:
+      DB_PATH: /app/data/knowledge.db
+    restart: unless-stopped
+
+  chatbot-web:
+    build: ./apps/chatbot-web
+    ports:
+      - "80:80"
+    depends_on:
+      - chatbot-api
+    restart: unless-stopped
+
+volumes:
+  api-data:
